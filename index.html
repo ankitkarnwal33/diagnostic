@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QUA Nutrition</title>
+    <link
+      rel="icon"
+      href="https://quanutrition.com/wp-content/uploads/2022/12/qua-fav-300x300.png"
+      sizes="192x192"
+    />
+    <link
+      rel="icon"
+      href="https://quanutrition.com/wp-content/uploads/2022/12/qua-fav-75x75.png"
+      sizes="32x32"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="https://quanutrition.com/wp-content/uploads/2022/12/qua-fav-300x300.png"
+    />
+    <meta
+      name="msapplication-TileImage"
+      content="https://quanutrition.com/wp-content/uploads/2022/12/qua-fav-300x300.png"
+    />
+    <link rel="stylesheet" href="dist/output.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Lazy Loading Optimization -->
+    <style>
+      /* Loading placeholder for images */
+      img[loading="lazy"] {
+        background: linear-gradient(90deg, #f0f0f0 25%, transparent 25%),
+          linear-gradient(90deg, transparent 75%, #f0f0f0 75%),
+          linear-gradient(0deg, #f0f0f0 25%, transparent 25%),
+          linear-gradient(0deg, transparent 75%, #f0f0f0 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 0, 10px 10px, 10px 10px;
+        background-color: #f8f9fa;
+        animation: shimmer 1.5s infinite ease-in-out;
+        min-height: 120px; /* Prevents layout shift for main images */
+      }
+
+      /* Shimmer animation for loading state */
+      @keyframes shimmer {
+        0% {
+          opacity: 0.6;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0.6;
+        }
+      }
+
+      /* Remove animation once image loads */
+      img[loading="lazy"]:not([src=""]) {
+        animation: none;
+        background: none;
+      }
+
+      /* Smaller icons don't need the large min-height */
+      img[loading="lazy"].w-4,
+      img[loading="lazy"].w-5 {
+        min-height: 20px;
+      }
+
+      /* ===== REVEAL ANIMATIONS ===== */
+
+      /* Base state for all animated elements */
+      .reveal-element {
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+
+      /* Animation variations */
+      .reveal-fade-up {
+        transform: translateY(60px);
+      }
+
+      .reveal-fade-down {
+        transform: translateY(-60px);
+      }
+
+      .reveal-fade-left {
+        transform: translateX(-60px);
+      }
+
+      .reveal-fade-right {
+        transform: translateX(60px);
+      }
+
+      .reveal-scale {
+        transform: scale(0.8);
+      }
+
+      .reveal-rotate {
+        transform: rotate(-10deg) scale(0.9);
+      }
+
+      /* Active state when element is visible */
+      .reveal-element.revealed {
+        opacity: 1;
+        transform: translateY(0) translateX(0) scale(1) rotate(0);
+      }
+
+      /* Staggered animation delays for child elements */
+      .reveal-stagger > * {
+        transition-delay: 0s;
+      }
+
+      .reveal-stagger.revealed > *:nth-child(1) {
+        transition-delay: 0.1s;
+      }
+      .reveal-stagger.revealed > *:nth-child(2) {
+        transition-delay: 0.2s;
+      }
+      .reveal-stagger.revealed > *:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      .reveal-stagger.revealed > *:nth-child(4) {
+        transition-delay: 0.4s;
+      }
+      .reveal-stagger.revealed > *:nth-child(5) {
+        transition-delay: 0.5s;
+      }
+      .reveal-stagger.revealed > *:nth-child(6) {
+        transition-delay: 0.6s;
+      }
+
+      /* Reduced motion for accessibility */
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-element {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* Enhanced animations for special elements */
+      .reveal-element.reveal-fade-up.revealed {
+        animation: slideInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(60px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Pulse effect for call-to-action */
+      .reveal-element.reveal-scale.revealed {
+        animation: scaleIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+
+    <!-- Intersection Observer fallback for older browsers -->
+    <script>
+      // Lazy loading fallback for browsers that don't support native lazy loading
+      if (
+        "IntersectionObserver" in window &&
+        !("loading" in HTMLImageElement.prototype)
+      ) {
+        document.addEventListener("DOMContentLoaded", function () {
+          const imageObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const img = entry.target;
+                  img.src = img.dataset.src || img.src;
+                  img.classList.remove("lazy");
+                  imageObserver.unobserve(img);
+                }
+              });
+            }
+          );
+
+          const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+          lazyImages.forEach((img) => imageObserver.observe(img));
+        });
+      }
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <!-- Header -->
+    <header class="text-white shadow-sm">
+      <div
+        class="container mx-auto px-1 py-4 flex items-center justify-between"
+      >
+        <img src="/public/images/logo.png" alt="Ryan Fernando" class="w-28" />
+        <a
+          href="#contactheading"
+          class="text-[16px] bg-[#B2CCE5] text-[#121417] font-bold px-5 py-2 rounded-full hover:bg-[#B2CCE5]/80 transition-all duration-300 shadow-sm"
+          >Book a Test</a
+        >
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="">
+      <!-- Welcome Section -->
+      <section
+        class="mb-8 flex gap-4 flex-col lg:flex-row bg-gray-50 w-full 2xl:max-w-7xl mx-auto px-4 md:px-16 py-2 md:py-10 font-montserrat"
+      >
+        <div
+          class="flex items-center justify-between bg-mainBackground bg-no-repeat bg-cover bg-center w-full rounded-lg shadow-md shadow-gray-300 lg:h-auto"
+        >
+          <div
+            class="h-full rounded-lg flex w-full flex-col gap-10 xl:pr-20 p-5 sm:p-10"
+          >
+            <div
+              class="text-black max-w-xl w-3/4 lg:w-10/12 xl:w-1/2 min-h-72 md:min-h-0"
+            >
+              <h1
+                class="text-2xl tracking-tight sm:tracking-normal md:text-3xl lg:text-4xl font-semibold mb-4 font-montserrat reveal-element reveal-fade-up"
+              >
+                Personalised Health Tests & Diet Plans for a Healthier You.
+              </h1>
+              <p
+                class="text-gray-500 text-[14px] sm:text-[16px] md:text-[20px] reveal-element reveal-fade-up"
+              >
+                At Nutrition Choice, we believe in the power of personalised
+                health. <br />
+                <br />
+                Our mission is to provide you with the insights and tools you
+                need to optimise your well-being through data-driven nutrition
+                and lifestyle choices.
+              </p>
+            </div>
+            <div
+              class="grid-cols-2 xl:grid-cols-3 sm:gap-4 gap-2 w-full font-montserrat font-bold text-white reveal-element reveal-fade-left text-sm mt-0 md:mt-16 hidden md:grid"
+            >
+              <button
+                title="Book a blood test to check your key health markers"
+                class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+              >
+                <img src="/public/icons/blood.png" alt="right" class="w-5" />
+                <span>Book a Blood Test</span>
+              </button>
+              <button
+                class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+              >
+                <img src="/public/icons/blood.png" alt="right" class="w-5" />
+                <span>Book a NutriFit Test</span>
+              </button>
+              <button
+                class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+              >
+                <img src="/public/icons/blood.png" alt="right" class="w-5" />
+                <span> Check Your Omega-3 Levels</span>
+              </button>
+              <button
+                class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+              >
+                <img src="/public/icons/gene.png" alt="right" class="w-5" />
+                <span>Book a Genetic Test</span>
+              </button>
+              <button
+                class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl hidden sm:flex items-center justify-center gap-2"
+              >
+                <img src="/public/icons/gut.png" alt="right" class="w-5" />
+                <span>Test Your Gut Microbiome</span>
+              </button>
+              <button
+                class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl hidden sm:flex items-center justify-center gap-2"
+              >
+                <img src="/public/icons/plan.png" alt="right" class="w-5" />
+                <span> Get Personalized Diet Plan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div
+          class="grid-cols-2 xl:grid-cols-3 sm:gap-4 gap-2 w-full font-montserrat font-bold text-white reveal-element reveal-fade-left text-sm mt-0 md:mt-16 md:hidden grid"
+        >
+          <button
+            title="Book a blood test to check your key health markers"
+            class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+          >
+            <img src="/public/icons/blood.png" alt="right" class="w-5" />
+            <span>Book a Blood Test</span>
+          </button>
+          <button
+            class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+          >
+            <img src="/public/icons/blood.png" alt="right" class="w-5" />
+            <span>Book a NutriFit Test</span>
+          </button>
+          <button
+            class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+          >
+            <img src="/public/icons/blood.png" alt="right" class="w-5" />
+            <span> Check Your Omega-3 Levels</span>
+          </button>
+          <button
+            class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl flex items-center justify-center gap-2"
+          >
+            <img src="/public/icons/gene.png" alt="right" class="w-5" />
+            <span>Book a Genetic Test</span>
+          </button>
+          <button
+            class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl hidden sm:flex items-center justify-center gap-2"
+          >
+            <img src="/public/icons/gut.png" alt="right" class="w-5" />
+            <span>Test Your Gut Microbiome</span>
+          </button>
+          <button
+            class="bg-gradient-to-br from-[#32A2C3] to-[#36444a] py-2 px-2 md:py-4 rounded-2xl hidden sm:flex items-center justify-center gap-2"
+          >
+            <img src="/public/icons/plan.png" alt="right" class="w-5" />
+            <span> Get Personalized Diet Plan</span>
+          </button>
+        </div>
+        <div
+          class="w-full lg:w-1/3 bg-gradient-to-b from-[#B6D5EB] to-white flex flex-col sm:gap-4 gap-2 justify-baseline items-center py-4 px-4 rounded-lg shadow-md shadow-gray-300 reveal-element reveal-fade-right"
+        >
+          <h3
+            class="text-xl sm:text-2xl text-[#252B42] font-semibold text-center"
+            id="contactheading"
+          >
+            Still Confused About How to Move Ahead?
+          </h3>
+          <p class="text-[#575757] text-[14px] sm:text-[16px] text-center">
+            Share your details, and we’ll call you for free guidance to clear
+            your doubts.
+          </p>
+          <form
+            action=""
+            class="flex flex-col sm:gap-2 gap-1 w-full text-gray-700"
+            id="contactFormTwo"
+          >
+            <input
+              type="text"
+              id="yourNameTwo"
+              placeholder="Enter your name"
+              class="px-4 py-2 rounded-full border border-gray-300 text-gray-700 focus:outline-none"
+            />
+            <input
+              type="email"
+              id="emailTwo"
+              placeholder="Enter your email"
+              class="px-4 py-2 rounded-full border border-gray-300 text-gray-700 focus:outline-none"
+            />
+            <div class="flex items-center w-full">
+              <input
+                type="number"
+                id="phoneNumberTwo"
+                placeholder="Mobile Number"
+                class="px-4 py-2 w-full border border-gray-300 rounded-full text-gray-700 focus:outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              id="sendOtpBtn"
+              class="bg-[#D7EFFF] font-semibold py-2 px-4 rounded-full border border-gray-300 text-gray-700 focus:outline-none cursor-pointer"
+            >
+              Send Otp
+            </button>
+
+            <div class="mb-3" id="otpVerificationField" style="display: none">
+              <div class="flex flex-col gap-2">
+                <input
+                  type="text"
+                  class="px-4 py-2 w-full border border-gray-300 rounded-full text-gray-700 focus:outline-none"
+                  id="otp"
+                  placeholder="Enter OTP"
+                />
+                <button
+                  type="button"
+                  id="verifyOtpBtn"
+                  class="bg-[#D7EFFF] font-semibold py-2 px-4 rounded-full border border-gray-300 text-gray-700 focus:outline-none cursor-pointer"
+                >
+                  Verify OTP
+                </button>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              id="cityTwo"
+              placeholder="Enter your city"
+              class="px-4 py-2 rounded-full border border-gray-300 text-gray-700 focus:outline-none"
+            />
+            <select
+              class="px-4 py-2 w-full border border-gray-300 rounded-full text-gray-700 focus:outline-none"
+              id="serviceSelectTwo"
+              required
+            >
+              <option value="">Select service</option>
+              <option value="Book A Blood Test">Book A Blood Test</option>
+              <option value="Book A NutriFit Test">Book A NutriFit Test</option>
+              <option value="Check Your Omega-3 Levels">
+                Check Your Omega-3 Levels
+              </option>
+              <option value="Book a Genetic Test">Book a Genetic Test</option>
+              <option value="Test Your Gut Microbiome">
+                Test Your Gut Microbiome
+              </option>
+              <option value="Get Personalized Diet Plan">
+                Get Personalized Diet Plan
+              </option>
+            </select>
+
+            <textarea
+              name="message"
+              id="messageTwo"
+              placeholder="Message"
+              class="px-4 py-2 w-full border border-gray-300 rounded-xl text-gray-700 focus:outline-none"
+            ></textarea>
+            <button
+              type="submit"
+              id="submitButtonTwo"
+              class="bg-gradient-to-r from-[#32A2C3] to-[#263238] text-white font-semibold py-2 px-4 rounded-full border border-gray-300 focus:outline-none cursor-pointer mt-4"
+            >
+              Scheduale a call
+            </button>
+          </form>
+        </div>
+      </section>
+      <!-- Where Do We Serve Internationally? Section -->
+      <section
+        class="mb-8 flex gap-2 flex-col py-10 justify-center w-full 2xl:max-w-7xl mx-auto px-4 md:px-16 lg:px-32 font-montserrat"
+      >
+        <h3
+          class="text-2xl sm:text-3xl font-bold text-[#121417] reveal-element reveal-fade-up"
+          id="locations"
+        >
+          About us
+        </h3>
+        <p
+          class="text-gray-800 reveal-element reveal-fade-up lg:w-2/3 sm:text-left mt-5"
+        >
+          <i class="font-semibold">
+            Empowering Better Health, One Test at a Time
+          </i>
+          <br />
+          <br />
+          <b>At Nutrition Choice,</b> we believe that
+          <b>No two bodies are the same</b> - and your health journey shouldn’t
+          be either. In a world full of generic diets, guesswork, and short-term
+          fixes, <b>we bring science-backed personalisation </b> to the
+          forefront of your wellness journey. <br />
+          <br />
+          We are a <b>health diagnostics and nutrition platform </b> dedicated
+          to helping you understand your body better—through
+          <b>advanced testing, expert insights, and tailor-made diet plans.</b>
+          Whether you’re
+          <b
+            >struggling with low energy, digestion issues, frequent illness,
+            weight concerns, or just looking to optimise your performance, it
+            all starts with knowing your inner health.</b
+          >
+        </p>
+      </section>
+      <!-- Popular Global Nutrition Services Section -->
+      <section
+        class="mb-8 flex gap-2 bg-gray-50 flex-col py-10 justify-center w-full 2xl:max-w-7xl mx-auto px-4 md:px-16 lg:px-32 font-montserrat"
+      >
+        <h3
+          class="text-2xl sm:text-3xl font-bold text-[#121417] reveal-element reveal-fade-up"
+          id="services"
+        >
+          What We Do
+        </h3>
+        <p class="text-[#121417] reveal-element reveal-fade-up">
+          We offer a range of diagnostic tests to help you understand your
+          body's unique needs and optimize your health:
+        </p>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 justify-center mt-6 reveal-element reveal-stagger reveal-fade-left"
+        >
+          <div
+            class="flex flex-col rounded-2xl hover:scale-105 transition-all duration-300 selection:none shadow-xl shadow-gray-300 font-montserrat"
+          >
+            <img
+              src="/public/images/blood.png"
+              alt="Clinical nutrition"
+              class="rounded-t-2xl"
+              loading="lazy"
+            />
+            <h3
+              class="font-bold text-center py-3 bg-gradient-to-br from-[#32a1c3] to-[#3e4e57] text-white rounded-b-2xl"
+            >
+              Blood tests
+            </h3>
+          </div>
+          <div
+            class="flex flex-col hover:scale-105 transition-all duration-300 selection:none rounded-2xl shadow-xl shadow-gray-300 font-montserrat"
+          >
+            <img
+              src="/public/images/nutrifit.png"
+              alt="Sports nutrition"
+              class="rounded-t-2xl"
+              loading="lazy"
+            />
+            <h3
+              class="font-bold text-center py-3 bg-gradient-to-br from-[#32a1c3] to-[#3e4e57] text-white rounded-b-2xl"
+            >
+              Nutri-Fit Analysis
+            </h3>
+          </div>
+          <div
+            class="flex flex-col hover:scale-105 transition-all duration-300 selection:none rounded-2xl shadow-xl shadow-gray-300 font-montserrat"
+          >
+            <img
+              src="/public/images/omega3.png"
+              alt="Child nutrition"
+              class="rounded-t-2xl"
+              loading="lazy"
+            />
+            <h3
+              class="font-bold text-center py-3 bg-gradient-to-br from-[#32a1c3] to-[#3e4e57] text-white rounded-b-2xl"
+            >
+              Omega-3 Testing
+            </h3>
+          </div>
+          <div
+            class="flex flex-col hover:scale-105 transition-all duration-300 selection:none rounded-2xl shadow-xl shadow-gray-300 font-montserrat"
+          >
+            <img
+              src="/public/images/genetic.png"
+              alt="Weight management"
+              class="rounded-t-2xl"
+              loading="lazy"
+            />
+            <h3
+              class="font-bold text-center py-3 bg-gradient-to-br from-[#32a1c3] to-[#3e4e57] text-white rounded-b-2xl"
+            >
+              Genetic Testing
+            </h3>
+          </div>
+          <div
+            class="flex flex-col hover:scale-105 transition-all duration-300 selection:none rounded-2xl shadow-xl shadow-gray-300 font-montserrat"
+          >
+            <img
+              src="/public/images/gut.png"
+              alt="Vegan nutrition"
+              class="rounded-t-2xl"
+              loading="lazy"
+            />
+            <h3
+              class="font-bold text-center py-3 bg-gradient-to-br from-[#32a1c3] to-[#3e4e57] text-white rounded-b-2xl"
+            >
+              Gut Microbiome Testing
+            </h3>
+          </div>
+          <div
+            class="flex flex-col hover:scale-105 transition-all duration-300 selection:none rounded-2xl shadow-xl shadow-gray-300 font-montserrat"
+          >
+            <img
+              src="/public/images/personalized.png"
+              alt="Vegan nutrition"
+              class="rounded-t-2xl w-full object-cover"
+              loading="lazy"
+            />
+            <h3
+              class="font-bold text-center py-3 bg-gradient-to-br from-[#32a1c3] to-[#3e4e57] text-white rounded-b-2xl"
+            >
+              Personalized Diet Planning
+            </h3>
+          </div>
+        </div>
+      </section>
+      <!-- Why Choose QUA Nutrition as Your Nutrition Partner? Section -->
+      <section
+        class="mb-8 flex gap-2 flex-col py-10 justify-center w-full 2xl:max-w-7xl mx-auto px-4 md:px-16 lg:px-32 font-montserrat"
+      >
+        <h3
+          class="text-2xl sm:text-3xl font-bold text-[#121417] reveal-element reveal-fade-up"
+          id="why-choose-us"
+        >
+          Why It Matters: How These Tests Help You
+        </h3>
+
+        <ul
+          class="justify-center mt-6 gap-4 w-full reveal-element reveal-stagger reveal-scale"
+        >
+          <li
+            class="flex gap-10 md:gap-20 list-none list-inside border-t border-gray-300 py-3"
+          >
+            <p class="font-bold text-gray-700 sm:w-1/3 md:w-1/4">Blood Tests</p>
+            <p class="text-gray-700 text-[14px] w-full">
+              Your blood tells a story about your nutrient levels, organ health,
+              metabolic balance, and more. With regular testing, you can
+              identify hidden deficiencies (like Vitamin D or B12), hormonal
+              imbalances, inflammation, or early warning signs of chronic
+              diseases. This helps in making timely and informed decisions for
+              your well-being.
+            </p>
+          </li>
+          <li
+            class="flex gap-10 md:gap-20 list-none list-inside border-t border-gray-300 py-3"
+          >
+            <p class="font-bold text-gray-700 sm:w-1/3 md:w-1/4">
+              NutriFit Test
+            </p>
+            <p class="text-gray-700 text-[14px] w-full">
+              Ever wondered why some diets work for others but not for you? The
+              NutriFit test helps decode your body’s unique nutritional and
+              fitness response patterns—so you can build a plan that aligns with
+              your metabolism, your energy needs, and your recovery ability.
+            </p>
+          </li>
+          <li
+            class="flex gap-10 md:gap-20 list-none list-inside border-t border-gray-300 py-3"
+          >
+            <p class="font-bold text-gray-700 sm:w-1/3 md:w-1/4">
+              Omega-3 Level Check
+            </p>
+            <p class="text-gray-700 text-[14px] w-full">
+              Omega-3s are essential fats that support brain function, heart
+              health, joint mobility, and inflammation control. Most people are
+              deficient without realizing it. This test helps determine whether
+              your levels are optimal, and how to correct them through diet or
+              supplements.
+            </p>
+          </li>
+          <li
+            class="flex gap-10 md:gap-20 list-none list-inside border-t border-gray-300 py-3"
+          >
+            <p class="font-bold text-gray-700 sm:w-1/3 md:w-1/4">
+              Genetic Testing
+            </p>
+            <p class="text-gray-700 text-[14px] w-full">
+              Our genes affect how we absorb nutrients, respond to exercise,
+              detoxify, sleep, and even how we manage stress. Genetic testing
+              reveals these deep insights - empowering you to eat, train, and
+              live according to your inherited biology, not trial and error.
+            </p>
+          </li>
+          <li
+            class="flex gap-10 md:gap-20 list-none list-inside border-t border-gray-300 py-3"
+          >
+            <p class="font-bold text-gray-700 sm:w-1/3 md:w-1/4">
+              Gut Microbiome Testing
+            </p>
+            <p class="text-gray-700 text-[14px] w-full">
+              Your gut is your second brain. An unhealthy gut can lead to
+              digestive issues, low immunity, skin problems, fatigue, and mood
+              disorders. This test helps analyze your gut flora and provides
+              ways to restore balance through targeted foods, prebiotics, and
+              probiotics.
+            </p>
+          </li>
+          <li
+            class="flex gap-10 md:gap-20 list-none list-inside border-t border-gray-300 py-3"
+          >
+            <p class="font-bold text-gray-700 sm:w-1/3 md:w-1/4">
+              Personalised Diet Plan
+            </p>
+            <p class="text-gray-700 text-[14px] w-full">
+              Once your results are in, our nutrition experts craft a diet plan
+              tailored to your body’s exact needs. Whether your goal is weight
+              loss, muscle gain, hormone balance, or disease prevention - your
+              plan is built for you, based on science and not trends.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Why Choose QUA Nutrition as Your Nutrition Partner? Section -->
+      <section
+        class="mb-8 flex gap-2 flex-col py-20 bg-gray-50 justify-center w-full 2xl:max-w-7xl mx-auto px-4 md:px-16 lg:px-32 font-montserrat"
+      >
+        <h3
+          class="text-2xl sm:text-3xl font-bold text-[#121417] reveal-element reveal-fade-up"
+          id="why-choose-us"
+        >
+          Why Choose Nutrition Choice?
+        </h3>
+
+        <div
+          class="justify-center mt-6 gap-4 grid grid-cols-1 mobile:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 reveal-element reveal-stagger reveal-scale"
+        >
+          <div
+            class="flex flex-col gap-2 hover:scale-105 transition-all duration-300 selection:none bg-gradient-to-b from-[#E5F9FF] to-[#fff] rounded-md p-4 shadow-xl shadow-gray-300"
+          >
+            <img
+              src="/public/images/trend.png"
+              alt="User icon"
+              class="w-5"
+              loading="lazy"
+            />
+            <h3 class="font-bold text-[#121417]">Data-Driven Nutrition</h3>
+            <p class="text-gray-500 text-[14px]">
+              Our recommendations are based on scientific evidence and your
+              unique test results.
+            </p>
+          </div>
+          <div
+            class="flex flex-col gap-2 hover:scale-105 transition-all duration-300 selection:none bg-gradient-to-b from-[#E5F9FF] to-[#fff] rounded-md p-4 shadow-xl shadow-gray-300"
+          >
+            <img
+              src="/public/icons/right.png"
+              alt="Check icon"
+              class="w-5"
+              loading="lazy"
+            />
+            <h3 class="font-bold text-[#121417]">Trusted Brands & Labs</h3>
+            <p class="text-gray-500 text-[14px]">
+              We only partner with reputable labs and use high-quality testing
+              methods.
+            </p>
+          </div>
+          <div
+            class="flex flex-col gap-2 hover:scale-105 transition-all duration-300 selection:none bg-gradient-to-b from-[#E5F9FF] to-[#fff] rounded-md p-4 shadow-xl shadow-gray-300"
+          >
+            <img
+              src="/public/icons/dig.png"
+              alt="Location icon"
+              class="w-5"
+              loading="lazy"
+            />
+            <h3 class="font-bold text-[#121417]">Easy Process</h3>
+            <p class="text-gray-500 text-[14px]">
+              Our process is simple and convenient, from test selection to
+              result interpretation.
+            </p>
+          </div>
+          <div
+            class="flex flex-col gap-2 hover:scale-105 transition-all duration-300 selection:none bg-gradient-to-b from-[#E5F9FF] to-[#fff] rounded-md p-4 shadow-xl shadow-gray-300"
+          >
+            <img
+              src="/public/icons/trophy.png"
+              alt="Trophy icon"
+              class="w-5"
+              loading="lazy"
+            />
+            <h3 class="font-bold text-[#121417]">Real Results</h3>
+            <p class="text-gray-500 text-[14px]">
+              We've helped countless individuals achieve their health goals
+              through personalised nutrition.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="mb-8 flex gap-4 flex-col py-10 justify-center items-center w-full 2xl:max-w-7xl mx-auto px-4 md:px-16 lg:px-32 font-montserrat"
+      >
+        <h3
+          class="text-2xl sm:text-3xl font-bold text-[#121417] reveal-element reveal-fade-up text-center"
+          id="why-choose-us"
+        >
+          Take the First Step Towards Smarter Health
+        </h3>
+        <p
+          class="text-gray-500 text-[14px] reveal-element reveal-fade-up text-center"
+        >
+          You don’t need to wait until you feel unwell <br />
+          Start your personalized health journey today and take control of your
+          well-being. <br />
+          Prevention is key to sustainable wellness, and we're here to guide you
+          every step of the way.
+        </p>
+
+        <a
+          href="#contactheading"
+          class="text-[16px] bg-[#B2CCE5] text-[#121417] w-fit font-bold px-5 py-2 rounded-full hover:bg-[#B2CCE5]/80 transition-all duration-300 shadow-sm reveal-element reveal-fade-up"
+          >Book Your Test Now</a
+        >
+      </section>
+
+      <script>
+        // FAQ open/close functionality
+        $(document).ready(function () {
+          $("#faq-accordion .faq-toggle").on("click", function () {
+            var $content = $(this).next(".faq-content");
+            var $arrow = $(this).find(".faq-arrow");
+            if ($content.is(":visible")) {
+              $content.slideUp(200);
+              $arrow.removeClass("rotate-180");
+            } else {
+              // Close others
+              $("#faq-accordion .faq-content").slideUp(200);
+              $("#faq-accordion .faq-arrow").removeClass("rotate-180");
+              // Open this one
+              $content.slideDown(200);
+              $arrow.addClass("rotate-180");
+            }
+          });
+
+          // Enhanced lazy loading with error handling
+          $('img[loading="lazy"]')
+            .on("load", function () {
+              $(this).addClass("loaded");
+            })
+            .on("error", function () {
+              $(this).addClass("error").attr("alt", "Image failed to load");
+              console.warn("Failed to load image:", $(this).attr("src"));
+            });
+
+          // ===== REVEAL ANIMATIONS IMPLEMENTATION =====
+
+          // Intersection Observer for reveal animations
+          if ("IntersectionObserver" in window) {
+            const revealObserver = new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    const element = entry.target;
+
+                    // Add revealed class with a small delay for better effect
+                    setTimeout(() => {
+                      element.classList.add("revealed");
+                    }, 100);
+
+                    // Stop observing this element once it's revealed
+                    revealObserver.unobserve(element);
+                  }
+                });
+              },
+              {
+                threshold: 0.15, // Trigger when 15% of the element is visible
+                rootMargin: "0px 0px -50px 0px", // Start animation 50px before element comes into view
+              }
+            );
+
+            // Observe all elements with reveal-element class
+            document.querySelectorAll(".reveal-element").forEach((element) => {
+              revealObserver.observe(element);
+            });
+          } else {
+            // Fallback for browsers without Intersection Observer
+            $(".reveal-element").addClass("revealed");
+          }
+
+          // Optional: Add reveal animations on scroll for better performance
+          let revealTimeout;
+          $(window).on("scroll", function () {
+            if (revealTimeout) {
+              clearTimeout(revealTimeout);
+            }
+
+            revealTimeout = setTimeout(function () {
+              $(".reveal-element:not(.revealed)").each(function () {
+                const element = $(this);
+                const elementTop = element.offset().top;
+                const elementBottom = elementTop + element.outerHeight();
+                const viewportTop = $(window).scrollTop();
+                const viewportBottom = viewportTop + $(window).height();
+
+                // Check if element is in viewport
+                if (
+                  elementBottom > viewportTop &&
+                  elementTop < viewportBottom
+                ) {
+                  element.addClass("revealed");
+                }
+              });
+            }, 10); // Debounce scroll events
+          });
+        });
+      </script>
+      <style>
+        .rotate-180 {
+          transform: rotate(180deg);
+        }
+
+        /* Smooth transition when images load */
+        img[loading="lazy"].loaded {
+          opacity: 1;
+          transition: opacity 0.3s ease-in-out;
+        }
+
+        /* Error state styling */
+        img[loading="lazy"].error {
+          background: #f8d7da;
+          border: 1px solid #f5c6cb;
+          color: #721c24;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 12px;
+          text-align: center;
+        }
+
+        /* Initially hide images until loaded to prevent flash */
+        img[loading="lazy"]:not(.loaded):not(.error) {
+          opacity: 0.8;
+        }
+      </style>
+    </main>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>

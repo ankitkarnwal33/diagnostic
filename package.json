@@ -1,0 +1,39 @@
+{
+  "name": "qua-international-project",
+  "version": "1.0.0",
+  "description": "A simple HTML, CSS, and JavaScript project with Tailwind CSS",
+  "main": "index.html",
+  "scripts": {
+    "build-css": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css",
+    "start": "npm run build && npx live-server --port=3000 --watch",
+    "dev": "concurrently \"npm run build-css\" \"npx live-server --port=3000 --watch=.\"",
+    "lint": "echo 'Add linting tools here if needed'"
+  },
+  "keywords": [
+    "html",
+    "css",
+    "javascript",
+    "tailwind",
+    "frontend",
+    "web-development"
+  ],
+  "author": "Qua International",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "tailwindcss": "^3.4.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "postcss-cli": "^11.0.0",
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
